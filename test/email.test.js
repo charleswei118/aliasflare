@@ -136,3 +136,17 @@ test("reply send failure is reported back to the owner", async () => {
   assert.equal(r.reason, "send-failed");
   assert.match(msg.rejected, /no transport/);
 });
+
+test("old log entries expire and stale codes are blanked", async () => {
+  const { store } = await setup();
+  const db = store.db._db;
+  await store.log({ direction: "in", peer: "a@x.com", subject: "old", code: "111111" });
+  await store.log({ direction: "in", peer: "a@x.com", subject: "older", code: "222222" });
+  db.prepare("UPDATE messages SET created_at = datetime('now', '-40 days') WHERE subject = 'older'").run();
+  db.prepare("UPDATE messages SET created_at = datetime('now', '-2 days') WHERE subject = 'old'").run();
+  await store.log({ direction: "in", peer: "b@x.com", subject: "new", code: "333333" });
+  const rows = db.prepare("SELECT subject, code FROM messages ORDER BY id").all();
+  assert.deepEqual(rows.map((r) => r.subject), ["old", "new"]);
+  assert.equal(rows[0].code, null);
+  assert.equal(rows[1].code, "333333");
+});

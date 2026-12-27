@@ -121,6 +121,9 @@ export class Store {
       .prepare("DELETE FROM messages WHERE id <= (SELECT id FROM messages ORDER BY id DESC LIMIT 1 OFFSET ?)")
       .bind(MAX_MESSAGES)
       .run();
+    // old entries expire after 30 days; codes are only useful for a day, so blank them sooner
+    await this.db.prepare("DELETE FROM messages WHERE created_at < datetime('now', '-30 days')").run();
+    await this.db.prepare("UPDATE messages SET code = NULL WHERE code IS NOT NULL AND created_at < datetime('now', '-1 day')").run();
   }
   async listMessages({ alias_id, limit = 50 } = {}) {
     const lim = Math.min(Number(limit) || 50, 500);
