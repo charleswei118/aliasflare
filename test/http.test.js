@@ -119,3 +119,16 @@ test("MCP: initialize, list tools, create alias, read code", async () => {
   const notif = await call("/mcp", { method: "POST", headers: auth, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
   assert.equal(notif.status, 202);
 });
+
+test("config self-check reports what is missing", async () => {
+  let r = await call("/api/check", { headers: auth });
+  assert.equal(r.status, 200);
+  const ok = await r.json();
+  assert.equal(ok.ok, true);
+  assert.equal(ok.checks.find((c) => c.name === "outbound").ok, false);
+  r = await worker.fetch(new Request("https://x/api/check", { headers: auth }), baseEnv({ DESTINATION: "" }), {});
+  const bad = await r.json();
+  assert.equal(bad.ok, false);
+  assert.match(bad.checks.find((c) => c.name === "DESTINATION").hint, /Email Routing/);
+  assert.ok(!JSON.stringify(bad).includes("test-token"));
+});

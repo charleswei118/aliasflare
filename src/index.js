@@ -46,6 +46,17 @@ async function handleApi(request, env, url, store) {
       stats: await store.stats(),
     });
   }
+  if (path === "/api/check" && request.method === "GET") {
+    const checks = [];
+    const add = (name, ok, hint) => checks.push({ name, ok, ...(ok ? {} : { hint }) });
+    add("ADMIN_TOKEN", true, "");
+    add("DOMAINS", parseDomains(env).length > 0, "Set DOMAINS (or DOMAIN) to the domain(s) that receive mail.");
+    add("DESTINATION", !isUnset(env.DESTINATION), "Set DESTINATION to a verified address in Email Routing.");
+    add("DB", !!env.DB, "Bind the D1 database as DB.");
+    add("outbound", outboundMode(env) !== "none", "Optional: configure an outbound transport to reply from aliases.");
+    const required = checks.filter((c) => c.name !== "outbound");
+    return json({ ok: required.every((c) => c.ok), checks });
+  }
   if (path === "/api/aliases" && request.method === "GET") {
     const aliases = await store.listAliases({ q: url.searchParams.get("q") || "", limit: url.searchParams.get("limit") || 200 });
     return json({ aliases: aliases.map(publicAlias) });
