@@ -126,6 +126,7 @@ All endpoints need `Authorization: Bearer <ADMIN_TOKEN>`.
 | Method | Path | Body / query |
 |---|---|---|
 | GET | `/api/config` | |
+| GET | `/api/check` | setup self-check: lists missing config with hints |
 | GET | `/api/aliases` | `?q=` |
 | POST | `/api/aliases` | `{note}` or `{local, domain}` or `{address}` |
 | PATCH | `/api/aliases/:id` | `{enabled, note}` |
@@ -166,7 +167,7 @@ npm run dev
 - **Nothing is forwarded.** `DESTINATION` must be a verified address under Email Routing → Destination addresses.
 - **Replies fail or land in spam.** Check `/api/config`: `outbound` should be `resend`, `brevo` or `cloudflare`. A brand-new sending domain has little reputation; use a domain you own and keep volume low.
 - **Alias rejected.** It may be disabled, or `AUTO_CREATE=false` and the alias doesn't exist yet.
-- **Still stuck?** Open an issue with what `/health` and `/api/config` return (never paste your `ADMIN_TOKEN`).
+- **Still stuck?** `GET /api/check` lists what is missing. Open an issue with what `/health` and `/api/config` return (never paste your `ADMIN_TOKEN`).
 
 ## Hardening
 
