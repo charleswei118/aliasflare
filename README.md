@@ -6,6 +6,8 @@ Unlike SimpleLogin or addy.io, aliases are unlimited, you keep your own domain f
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/charleswei118/aliasflare)
 
+[![charleswei118/aliasflare MCP server](https://glama.ai/mcp/servers/charleswei118/aliasflare/badges/score.svg)](https://glama.ai/mcp/servers/charleswei118/aliasflare)
+
 [中文说明](README.zh-CN.md)
 
 ![aliasflare demo: an agent creates an alias, reads the login code, then turns the alias off](docs/demo.gif)
