@@ -6,6 +6,8 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/charleswei118/aliasflare)
 
+[![charleswei118/aliasflare MCP server](https://glama.ai/mcp/servers/charleswei118/aliasflare/badges/score.svg)](https://glama.ai/mcp/servers/charleswei118/aliasflare)
+
 [English](README.md)
 
 ![aliasflare 演示：智能体创建别名、读取验证码、再关闭别名](docs/demo.gif)
